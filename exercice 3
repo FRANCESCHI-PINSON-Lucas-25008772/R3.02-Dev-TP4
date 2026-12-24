@@ -1,0 +1,165 @@
+# Question 1
+import java.util.EmptyStackException;
+import java.util.Objects;
+
+public class MaPile<T> {
+
+    private static class Node<T> {
+        T element;
+        Node<T> next;
+
+        Node(T element, Node<T> next) {
+            this.element = element;
+            this.next = next;
+        }
+    }
+
+    private Node<T> sommet;
+    private int taille;
+
+    public MaPile() {
+        sommet = null;
+        taille = 0;
+    }
+
+    // Empile un élément
+    public T push(T element) {
+        sommet = new Node<>(element, sommet);
+        taille++;
+        return element;
+    }
+
+    // Retire et retourne le sommet
+    public T pop() {
+        if (empty()) {
+            throw new EmptyStackException();
+        }
+
+        T element = sommet.element;
+        sommet = sommet.next;
+        taille--;
+
+        return element;
+    }
+
+    // Retourne le sommet sans le retirer
+    public T peek() {
+        if (empty()) {
+            throw new EmptyStackException();
+        }
+
+        return sommet.element;
+    }
+
+    // Vérifie si la pile est vide
+    public boolean empty() {
+        return sommet == null;
+    }
+
+    // Retourne le nombre d'éléments
+    public int size() {
+        return taille;
+    }
+
+    // Recherche un élément depuis le sommet (position à partir de 1)
+    public int search(Object element) {
+        Node<T> courant = sommet;
+        int position = 1;
+
+        while (courant != null) {
+            if (Objects.equals(courant.element, element)) {
+                return position;
+            }
+
+            courant = courant.next;
+            position++;
+        }
+
+        return -1;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder resultat = new StringBuilder();
+        Node<T> courant = sommet;
+
+        while (courant != null) {
+            resultat.append(courant.element).append(" ");
+            courant = courant.next;
+        }
+
+        return resultat.toString().trim();
+    }
+}
+
+# Question 2
+
+# L'algorithme est le suivant :
+# 1. Lire l'expression caractère par caractère.
+# 2. Si le caractère est un chiffre, l'empiler.
+# 3. Si le caractère est un opérateur :
+#    - dépiler le deuxième opérande y ;
+#    - dépiler le premier opérande x ;
+#    - calculer x opérateur y ;
+#    - empiler le résultat.
+# 4. À la fin, le résultat se trouve au sommet de la pile.
+
+
+public class EvaluateurNPI {
+
+    public static int evaluer(String expression) {
+        MaPile<Integer> pile = new MaPile<>();
+
+        for (int i = 0; i < expression.length(); i++) {
+            char c = expression.charAt(i);
+
+            // Ignorer les espaces
+            if (Character.isWhitespace(c)) {
+                continue;
+            }
+
+            // Si c'est un chiffre, on l'empile
+            if (Character.isDigit(c)) {
+                pile.push(Character.getNumericValue(c));
+            }
+            // Sinon, c'est un opérateur
+            else {
+                int y = pile.pop();
+                int x = pile.pop();
+
+                int resultat;
+
+                switch (c) {
+                    case '+':
+                        resultat = x + y;
+                        break;
+
+                    case '-':
+                        resultat = x - y;
+                        break;
+
+                    case '*':
+                        resultat = x * y;
+                        break;
+
+                    default:
+                        throw new IllegalArgumentException(
+                            "Opérateur inconnu : " + c
+                        );
+                }
+
+                pile.push(resultat);
+            }
+        }
+
+        return pile.pop();
+    }
+
+    public static void main(String[] args) {
+        String expression = "52+83-*";
+
+        System.out.println(evaluer(expression)); // 35
+    }
+}
+
+
