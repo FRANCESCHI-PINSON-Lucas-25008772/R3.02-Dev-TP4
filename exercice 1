@@ -1,6 +1,183 @@
+# Question 1
 # 1 Arborescence de fichiers : représenter les dossiers et sous-dossiers d'un ordinateur.
 # 2 DOM HTML : représenter la structure d'une page web avec ses balises.
 # 3 Expressions arithmétiques : représenter les opérations mathématiques avec leurs opérandes.
 # 4 Organigramme d'une entreprise : représenter les relations hiérarchiques entre employés.
 # 5 Arbre généalogique : représenter les liens de parenté entre les membres d'une famille.
 # 6 Arbre de décision : représenter les différents choix possibles et leurs conséquences.
+
+
+# Question 2
+
+
+public class BinaryTree<T> {
+
+    private static class Node<T> {
+        T element;
+        Node<T> left;
+        Node<T> right;
+
+        Node(T element) {
+            this.element = element;
+            this.left = null;
+            this.right = null;
+        }
+    }
+
+    private Node<T> root;
+
+    public BinaryTree() {
+        root = null;
+    }
+
+    public boolean isEmpty() {
+        return root == null;
+    }
+
+    public T root() {
+        if (isEmpty()) {
+            return null;
+        }
+        return root.element;
+    }
+}
+
+# Question 3
+
+# Les trois parcours classiques en profondeur sont :
+# 1. Préfixe : racine, sous-arbre gauche, sous-arbre droit.
+# 2. Infixe : sous-arbre gauche, racine, sous-arbre droit.
+# 3. Postfixe : sous-arbre gauche, sous-arbre droit, racine.
+
+# Question 4
+
+# Le parcours préfixe, car on visite la racine avant ses sous-arbres.
+
+# Question 5
+
+
+private void prefixe(Node<T> node) {
+    if (node != null) {
+        System.out.println(node.element);
+
+        prefixe(node.left);
+
+        prefixe(node.right);
+    }
+}
+
+public void parcoursPrefixe() {
+    prefixe(root);
+}
+
+# Question 6
+
+private void prefixe(Node<T> node, StringBuilder resultat) {
+    if (node != null) {
+        resultat.append(node.element).append(" ");
+        prefixe(node.left, resultat);
+        prefixe(node.right, resultat);
+    }
+}
+
+@Override
+public String toString() {
+    StringBuilder resultat = new StringBuilder();
+    prefixe(root, resultat);
+    return resultat.toString().trim();
+}
+
+System.out.println(arbre);
+
+# Question 7
+
+BinaryTree<Integer> cinq = new BinaryTree<>(5);
+BinaryTree<Integer> deux = new BinaryTree<>(2);
+BinaryTree<Integer> huit = new BinaryTree<>(8);
+
+BinaryTree<String> addition =
+    new BinaryTree<>("+", null, null);
+
+BinaryTree<String> cinq = new BinaryTree<>("5");
+BinaryTree<String> deux = new BinaryTree<>("2");
+BinaryTree<String> huit = new BinaryTree<>("8");
+
+BinaryTree<String> addition =
+    new BinaryTree<>("+",
+        cinq,
+        deux
+    );
+
+BinaryTree<String> arbre =
+    new BinaryTree<>("*",
+        addition,
+        huit
+    );
+
+System.out.println(arbre);
+
+# Question 8
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class NaryTree<T> {
+
+    private T element;
+    private List<NaryTree<T>> children;
+
+    public NaryTree(T element) {
+        this.element = element;
+        this.children = new ArrayList<>();
+    }
+
+    public void addChild(NaryTree<T> child) {
+        children.add(child);
+    }
+
+    public T getElement() {
+        return element;
+    }
+
+    public List<NaryTree<T>> getChildren() {
+        return children;
+    }
+
+    @Override
+    public String toString() {
+        String resultat = element.toString();
+
+        for (NaryTree<T> child : children) {
+            resultat += " " + child.toString();
+        }
+
+        return resultat;
+    }
+}
+
+# Question 9
+
+NaryTree<String> html = new NaryTree<>("html");
+
+NaryTree<String> head = new NaryTree<>("head");
+NaryTree<String> title = new NaryTree<>("title");
+title.addChild(new NaryTree<>("Page test"));
+
+head.addChild(title);
+
+NaryTree<String> body = new NaryTree<>("body");
+
+NaryTree<String> h1 = new NaryTree<>("h1");
+h1.addChild(new NaryTree<>("Titre niveau 1"));
+
+NaryTree<String> p = new NaryTree<>("p");
+p.addChild(new NaryTree<>("Ceci est un paragraphe"));
+
+body.addChild(h1);
+body.addChild(p);
+
+html.addChild(head);
+html.addChild(body);
+
+System.out.println(html);
+
